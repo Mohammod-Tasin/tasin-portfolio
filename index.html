@@ -493,6 +493,21 @@ function stage(canvas, { fov = 35, pos = [0, 2, 8], target = [0, 1, 0], orbit = 
     composer.addPass(new OutputPass());
   }
   const s = { scene, camera, renderer, controls, composer, t: 0, update: null, spin: null };
+  // touch / pointer rotation for mobile (horizontal swipe rotates, vertical swipe still scrolls the page)
+  let dragging = false, lastX = 0, vel = 0;
+  if (orbit && !controls) {
+    canvas.style.touchAction = 'pan-y';
+    canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; vel = 0; });
+    canvas.addEventListener('pointermove', e => {
+      if (!dragging || !s.spin) return;
+      const d = (e.clientX - lastX) * 0.012; lastX = e.clientX;
+      s.spin.rotation.y += d; vel = d;
+    });
+    const end = () => { dragging = false; };
+    canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end); canvas.addEventListener('pointerleave', end);
+    const hint = canvas.parentElement && canvas.parentElement.querySelector('.hint');
+    if (hint) hint.textContent = 'swipe to rotate';
+  }
   const resize = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
@@ -507,7 +522,10 @@ function stage(canvas, { fov = 35, pos = [0, 2, 8], target = [0, 1, 0], orbit = 
     const dt = Math.min(clock.getDelta(), 0.05);
     if (!visible) return;
     s.t += REDUCE ? dt * 0.35 : dt;
-    if (s.spin && !controls) s.spin.rotation.y += dt * 0.15;
+    if (s.spin && !controls && !dragging) {
+      if (Math.abs(vel) > 0.0005) { s.spin.rotation.y += vel; vel *= 0.93; }
+      else s.spin.rotation.y += dt * 0.15;
+    }
     s.update && s.update(s.t, dt);
     controls && controls.update();
     composer ? composer.render() : renderer.render(scene, camera);
