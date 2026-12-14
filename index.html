@@ -517,7 +517,7 @@ function stage(canvas, { fov = 35, pos = [0, 2, 8], target = [0, 1, 0], orbit = 
 
 function studioLights(scene, a, b) {
   scene.add(new THREE.HemisphereLight('#dfefff', '#0b0b12', 0.45));
-  const key = new THREE.DirectionalLight('#fff6ea', 2.6); key.position.set(4, 8, 5);
+  const key = new THREE.DirectionalLight('#fff6ea', 2.1); key.position.set(4, 8, 5);
   key.castShadow = true; key.shadow.mapSize.set(MOBILE ? 1024 : 2048, MOBILE ? 1024 : 2048);
   const c = key.shadow.camera; c.left = -5; c.right = 5; c.top = 5; c.bottom = -5; c.near = 1; c.far = 25;
   key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 5;
@@ -651,7 +651,7 @@ function hero() {
 /* =================== ZERO TOUCH PRINTER =================== */
 function printer() {
   const canvas = document.getElementById('printerCanvas');
-  const s = stage(canvas, { fov: 36, pos: [6.2, 4.0, 8.2], target: [-0.1, 1.0, 0.6], bg: ['#132433', '#05070b'], bloom: [0.45, 0.55, 0.86], shadows: true });
+  const s = stage(canvas, { fov: 36, pos: [6.2, 4.0, 8.2], target: [-0.1, 1.0, 0.6], bg: ['#132433', '#05070b'], shadows: true });
   const { scene } = s; studioLights(scene, '#22d3ee', '#a78bfa');
   const root = new THREE.Group(); scene.add(root); s.spin = root;
   platform(root, '#22d3ee', 3.4);
@@ -817,7 +817,7 @@ function printer() {
 /* =================== RUET CAFE =================== */
 function cafe() {
   const canvas = document.getElementById('cafeCanvas');
-  const s = stage(canvas, { fov: 36, pos: [5.6, 3.6, 8.6], target: [0, 1.5, 0.4], bg: ['#2a1707', '#070504'], bloom: [0.5, 0.6, 0.84], shadows: true });
+  const s = stage(canvas, { fov: 36, pos: [5.6, 3.6, 8.6], target: [0, 1.5, 0.4], bg: ['#2a1707', '#070504'], shadows: true });
   const { scene } = s; studioLights(scene, '#f5a524', '#fb7185');
   const root = new THREE.Group(); scene.add(root); s.spin = root;
   platform(root, '#f5a524', 3.4);
