@@ -571,7 +571,7 @@ function hero() {
 /* =================== ZERO TOUCH PRINTER =================== */
 function printer() {
   const canvas = document.getElementById('printerCanvas');
-  const s = stage(canvas, {fov:34, pos:[5.6,3.6,7.4], target:[0,1.05,0.3]});
+  const s = stage(canvas, {fov:36, pos:[6.0,3.9,8.0], target:[-0.2,1.15,0.3]});
   const {scene} = s; lights(scene, '#22d3ee', '#a78bfa');
   const root = new THREE.Group(); scene.add(root); s.spin = root;
   platform(root, '#22d3ee', 3.3);
@@ -619,12 +619,12 @@ function printer() {
     ctx.fillStyle='#8aa4b5'; ctx.font='400 18px Inter'; ctx.fillText('12 pages · BDT 2/page',24,160);
     ctx.fillStyle='#22d3ee'; ctx.beginPath(); ctx.roundRect(24,380,w-48,64,18); ctx.fill();
     ctx.fillStyle='#041016'; ctx.font='700 24px "Space Grotesk"'; ctx.textAlign='center'; ctx.fillText('PRINT  →',w/2,421); });
-  const phone = phoneMesh(phoneTex, '#22d3ee'); phone.position.set(-2.55,2.05,0.9); phone.rotation.set(-0.1,0.55,0.08); root.add(phone);
-  const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-2.3,2.2,0.9), new THREE.Vector3(-1.2,3.4,0.6), new THREE.Vector3(0,1.7,0.2));
+  const phone = phoneMesh(phoneTex, '#22d3ee'); phone.position.set(-2.2,2.05,1.0); phone.rotation.set(-0.1,0.55,0.08); root.add(phone);
+  const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-1.95,2.2,1.0), new THREE.Vector3(-1.0,3.3,0.6), new THREE.Vector3(0,1.7,0.2));
   const trail = new THREE.Mesh(new THREE.TubeGeometry(curve,60,0.008,6,false), new THREE.MeshBasicMaterial({color:'#22d3ee', transparent:true, opacity:0.3}));
   root.add(trail);
   const packets = []; for (let i=0;i<5;i++){ const p = glowSprite('#67e8f9', 0.28); root.add(p); packets.push(p); }
-  const lbl = label('upload → pay → print', {size:40, scale:0.9}); lbl.position.set(-1.3,3.35,0.6); root.add(lbl);
+  const lbl = label('upload → pay → print', {size:40, scale:0.9}); lbl.position.set(-0.9,3.15,0.6); root.add(lbl);
   const lbl2 = label('8 halls · 500K+ pages', {size:40, border:'#a78bfa', scale:0.9}); lbl2.position.set(1.4,2.55,-0.4); root.add(lbl2);
 
   const P = 2.4; let landed = 0, lastCycle = -1;
@@ -639,14 +639,14 @@ function printer() {
     led.material.color.set(Math.sin(t*8)>0 ? '#34d399' : '#0d3b2c'); ledGlow.material.opacity = Math.sin(t*8)>0 ? 1 : 0.15;
     packets.forEach((pk,i)=>{ const u = ((t*0.55) + i/packets.length) % 1; pk.position.copy(curve.getPoint(u)); pk.material.opacity = Math.sin(u*Math.PI); });
     phone.position.y = 2.05 + Math.sin(t*1.3)*0.08;
-    lbl.position.y = 3.35 + Math.sin(t*1.1)*0.05; lbl2.position.y = 2.55 + Math.sin(t*1.2+1)*0.05;
+    lbl.position.y = 3.15 + Math.sin(t*1.1)*0.05; lbl2.position.y = 2.55 + Math.sin(t*1.2+1)*0.05;
   };
 }
 
 /* =================== RUET CAFE =================== */
 function cafe() {
   const canvas = document.getElementById('cafeCanvas');
-  const s = stage(canvas, {fov:34, pos:[5.2,3.4,8.2], target:[0,1.45,0.4]});
+  const s = stage(canvas, {fov:36, pos:[5.6,3.6,8.6], target:[0,1.5,0.4]});
   const {scene} = s; lights(scene, '#f5a524', '#fb7185');
   const root = new THREE.Group(); scene.add(root); s.spin = root;
   platform(root, '#f5a524', 3.3);
@@ -745,7 +745,7 @@ function ai() {
   const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9,3), coreMat); root.add(core);
   const shellW = new THREE.Mesh(new THREE.IcosahedronGeometry(1.35,1), new THREE.MeshBasicMaterial({color:'#c4b5fd', wireframe:true, transparent:true, opacity:0.35})); root.add(shellW);
   const cg = glowSprite('#8b5cf6', 5); cg.material.opacity = 0.7; root.add(cg);
-  const coreLbl = label('Claude Code · orchestrator', {size:42, border:'#a78bfa', scale:1}); coreLbl.position.set(0,1.95,0); root.add(coreLbl);
+  const coreLbl = label('Claude Code · orchestrator', {size:44, border:'#a78bfa', scale:1.45}); coreLbl.position.set(0,2.05,0); root.add(coreLbl);
   const agents = [
     {n:'Claude', c:'#d97757', r:3.4, inc:0.25, sp:0.35},
     {n:'Codex', c:'#10a37f', r:3.9, inc:-0.45, sp:0.28},
@@ -762,7 +762,7 @@ function ai() {
     a.node = new THREE.Mesh(new THREE.SphereGeometry(0.2,24,24), new THREE.MeshStandardMaterial({color:a.c, emissive:a.c, emissiveIntensity:0.9}));
     pivot.add(a.node);
     a.glow = glowSprite(a.c, 1.1); a.node.add(a.glow);
-    a.lbl = label(a.n, {size:40, border:a.c, scale:0.85}); root.add(a.lbl);
+    a.lbl = label(a.n, {size:42, border:a.c, scale:1.3}); root.add(a.lbl);
     const lg = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
     a.line = new THREE.Line(lg, new THREE.LineBasicMaterial({color:a.c, transparent:true, opacity:0.45})); root.add(a.line);
     a.pulse = glowSprite(a.c, 0.35); root.add(a.pulse);
@@ -779,7 +779,7 @@ function ai() {
     agents.forEach((a,i)=>{
       const ang = t*a.sp + a.ph; a.node.position.set(Math.cos(ang)*a.r, 0, Math.sin(ang)*a.r);
       a.node.getWorldPosition(wp); root.worldToLocal(wp);
-      a.lbl.position.copy(wp).add(new THREE.Vector3(0,0.5,0));
+      a.lbl.position.copy(wp).add(new THREE.Vector3(0,0.6,0));
       const pos = a.line.geometry.attributes.position; pos.setXYZ(0,0,0,0); pos.setXYZ(1,wp.x,wp.y,wp.z); pos.needsUpdate = true;
       const k = (t*0.6 + i*0.17) % 1; a.pulse.position.copy(wp).multiplyScalar(k); a.pulse.material.opacity = Math.sin(k*Math.PI);
       const k2 = (t*0.45 + i*0.29 + 0.5) % 1; a.back.position.copy(wp).multiplyScalar(1-k2); a.back.material.opacity = Math.sin(k2*Math.PI)*0.8;
